@@ -1,0 +1,114 @@
+/* ==========================================================================
+   KambingKu Smooth Scroll & Scroll Zoom-Reveal Effects
+   - GPU-friendly (transform & opacity only)
+   - One-time reveal via IntersectionObserver
+   - Respects prefers-reduced-motion & @media print
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+/* ===== Scroll Reveal Zoom-In ===== */
+html.js-scroll-ready .zoom-reveal:not(.is-visible),
+html.js-scroll-ready [data-zoom]:not(.is-visible) {
+    opacity: 0;
+    transform: scale(0.92);
+    will-change: transform, opacity;
+}
+
+.zoom-reveal,
+[data-zoom] {
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--zoom-delay, 0ms),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--zoom-delay, 0ms);
+}
+
+.zoom-reveal.is-visible,
+[data-zoom].is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Setelah animasi masuk selesai, lepaskan layer GPU & transform statis
+   agar hover maupun elemen fixed tetap bekerja normal */
+.zoom-reveal.zoom-complete,
+[data-zoom].zoom-complete {
+    transform: none;
+    will-change: auto;
+    --zoom-delay: 0ms;
+}
+
+/* Stagger Delay Helpers */
+.zoom-delay-1 { --zoom-delay: 80ms; }
+.zoom-delay-2 { --zoom-delay: 160ms; }
+.zoom-delay-3 { --zoom-delay: 240ms; }
+.zoom-delay-4 { --zoom-delay: 320ms; }
+
+/* ===== Hover Zoom pada Card & Gambar ===== */
+.zoom-hover-card {
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease;
+}
+
+.zoom-hover-img-wrap {
+    overflow: hidden;
+}
+
+.zoom-hover-img-wrap > img,
+.zoom-hover-img {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .zoom-hover-card:hover {
+        transform: translateY(-3px) scale(1.03);
+    }
+
+    .zoom-hover-img-wrap:hover > .zoom-hover-img,
+    .zoom-hover-img-wrap:hover > img {
+        transform: scale(1.05);
+    }
+}
+
+/* ===== Aksesibilitas & Mode Cetak ===== */
+@media (prefers-reduced-motion: reduce), print {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    html.js-scroll-ready .zoom-reveal,
+    html.js-scroll-ready [data-zoom],
+    .zoom-reveal,
+    [data-zoom],
+    .zoom-hover-card,
+    .zoom-hover-card:hover,
+    .zoom-hover-img,
+    .zoom-hover-img-wrap > img,
+    .zoom-hover-img-wrap:hover > img {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}

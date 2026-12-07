@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full">
+  <defs>
+    <linearGradient id="goatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a7d52" />
+      <stop offset="100%" stop-color="#154d32" />
+    </linearGradient>
+  </defs>
+  <!-- Background Circle with Subtle Ring -->
+  <circle cx="50" cy="50" r="48" fill="url(#goatGrad)" />
+  <circle cx="50" cy="50" r="44" fill="none" stroke="#68c48e" stroke-width="2" opacity="0.4" />
+  
+  <!-- Stylized Ram / Goat with Curling Horn -->
+  <g fill="#ffffff">
+    <!-- Horn Curl -->
+    <path d="M 45 22 C 32 20 20 30 20 44 C 20 54 26 62 34 65 C 37 66 39 63 38 60 C 32 58 27 52 27 44 C 27 34 35 27 45 28 C 54 29 58 35 55 43 C 53 47 48 49 44 47 C 42 46 41 43 43 41 C 44 39 47 39 47 37 C 47 35 44 33 41 34 C 36 35 34 41 36 46 C 39 52 48 53 53 49 C 60 43 59 31 49 24 C 48 23 46 22 45 22 Z" fill="#e2f5e9" />
+    
+    <!-- Goat Head Silhouette -->
+    <path d="M 48 35 C 56 35 66 40 72 47 C 76 52 79 58 80 65 C 80 68 77 71 74 70 C 69 68 64 68 59 70 C 56 71 53 74 50 78 C 48 81 44 83 41 81 C 38 79 38 75 40 72 C 43 68 44 63 43 58 C 42 54 40 50 38 48 C 36 46 38 43 41 41 C 44 39 46 36 48 35 Z" />
+    
+    <!-- Goat Beard -->
+    <path d="M 50 78 C 52 83 54 88 53 91 C 52 92 50 92 49 90 C 47 87 46 83 47 79 Z" fill="#c3ebd1" />
+    
+    <!-- Eye Accent -->
+    <circle cx="58" cy="49" r="2.5" fill="#154d32" />
+    <circle cx="59" cy="48" r="0.8" fill="#ffffff" />
+    
+    <!-- Ear -->
+    <path d="M 43 42 C 38 40 33 42 30 46 C 29 47 30 49 32 49 C 36 49 40 46 43 42 Z" fill="#c3ebd1" />
+  </g>
+</svg>

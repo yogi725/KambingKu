@@ -1,0 +1,253 @@
+/* ==========================================================================
+   KambingKu UI Motion Pack
+   1. Button press + ripple      4. Masking text reveal
+   2. Card hover/press           5. Image parallax
+   3. Skeleton shimmer           6. Page transition (in/out)
+
+   Catatan teknis:
+   - Hanya memakai properti GPU-friendly: transform/translate/scale/opacity.
+   - Memakai properti individual `translate` & `scale` agar TIDAK menimpa
+     `transform` bawaan Tailwind (mis. -translate-x-1/2, hover:scale-105).
+   - Semua efek dinonaktifkan pada prefers-reduced-motion & print.
+   ========================================================================== */
+
+:root {
+    --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. BUTTON: hover micro-interaction + tactile press
+   -------------------------------------------------------------------------- */
+.btn-motion.btn-motion {
+    transition-property: translate, scale, box-shadow, filter, background-color, color, border-color, opacity;
+    transition-duration: 0.2s, 0.12s, 0.2s, 0.2s, 0.2s, 0.2s, 0.2s, 0.2s;
+    transition-timing-function: var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-motion.btn-motion:not(:disabled):hover {
+        translate: 0 -2px;
+    }
+
+    .btn-motion.btn-solid:not(:disabled):hover {
+        box-shadow: 0 10px 22px -10px rgba(10, 39, 25, 0.45);
+    }
+
+    /* Hindari double-lift jika elemen sudah punya hover:-translate bawaan Tailwind */
+    .btn-motion.btn-motion[class*="hover:-translate"]:not(:disabled):hover {
+        translate: none;
+    }
+}
+
+.btn-motion.btn-motion:not(:disabled):active {
+    scale: 0.95;
+    translate: 0 0;
+    transition-duration: 0.1s;
+}
+
+/* Hindari double-scale jika elemen sudah punya active:scale-* bawaan Tailwind */
+.btn-motion.btn-motion[class*="active:scale"]:not(:disabled):active {
+    scale: none;
+}
+
+.btn-ripple-host {
+    overflow: hidden;
+}
+
+.btn-ripple-host.is-static {
+    position: relative;
+}
+
+.motion-ripple {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: currentColor;
+    opacity: 0.26;
+    transform: scale(0);
+    animation: motionRipple 0.6s ease-out forwards;
+}
+
+@keyframes motionRipple {
+    to {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   2. CARD: hover lift + press feedback
+   -------------------------------------------------------------------------- */
+.card-motion.card-motion {
+    transition-property: translate, scale, box-shadow, border-color, background-color;
+    transition-duration: 0.35s, 0.15s, 0.35s, 0.3s, 0.3s;
+    transition-timing-function: var(--motion-ease);
+}
+
+/* Efek zoom-hover lama pada card diganti dengan lift + shadow agar tidak bertabrakan */
+.zoom-hover-card.zoom-hover-card:hover {
+    transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card-motion.card-motion:hover {
+        translate: 0 -4px;
+        box-shadow:
+            0 22px 44px -14px rgba(17, 45, 32, 0.2),
+            0 8px 18px -8px rgba(17, 45, 32, 0.1);
+    }
+
+    /* Tailwind hover:-translate-y-* sudah mengangkat card, cegah dobel */
+    .card-motion.card-motion[class*="hover:-translate"]:hover {
+        translate: none;
+    }
+}
+
+.card-motion.card-motion:active {
+    scale: 0.98;
+    translate: 0 0;
+    box-shadow: 0 3px 8px -4px rgba(17, 45, 32, 0.18);
+    transition-duration: 0.12s;
+}
+
+/* --------------------------------------------------------------------------
+   3. SKELETON SHIMMER (loading placeholder)
+   -------------------------------------------------------------------------- */
+.skeleton-shimmer {
+    background-color: #e6eee8 !important;
+    background-image: linear-gradient(
+        100deg,
+        rgba(255, 255, 255, 0) 20%,
+        rgba(255, 255, 255, 0.75) 50%,
+        rgba(255, 255, 255, 0) 80%
+    ) !important;
+    background-size: 220% 100% !important;
+    background-repeat: no-repeat !important;
+    background-position: 160% 0;
+    animation: skeletonShimmer 1.4s linear infinite;
+}
+
+.skeleton-shimmer > img {
+    opacity: 0;
+}
+
+[data-skeleton].skeleton-shimmer > * {
+    opacity: 0;
+}
+
+img.skeleton-img-fade {
+    transition: opacity 0.45s var(--motion-ease);
+}
+
+@keyframes skeletonShimmer {
+    to {
+        background-position: -60% 0;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. MASKING TEXT ANIMATION
+   -------------------------------------------------------------------------- */
+html.js-mask-ready .mask-text {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+}
+
+html.js-mask-ready .mask-text > .mask-text-inner {
+    display: inline-block;
+    transform: translateY(105%);
+    transition: transform 0.9s var(--motion-ease) var(--mask-delay, 0ms);
+    will-change: transform;
+}
+
+html.js-mask-ready .mask-text.is-masked-in > .mask-text-inner {
+    transform: translateY(0%);
+}
+
+html.js-mask-ready .mask-text.mask-complete > .mask-text-inner {
+    will-change: auto;
+}
+
+/* --------------------------------------------------------------------------
+   5. IMAGE PARALLAX
+   -------------------------------------------------------------------------- */
+.parallax-img {
+    transform: translate3d(0, 0, 0) scale(1.22);
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   6. PAGE TRANSITION (masuk: fade + slide-up, keluar: fade-out singkat)
+   -------------------------------------------------------------------------- */
+main.page-transition {
+    animation: pageEnter 0.55s var(--motion-ease) both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+html.page-leaving main,
+html.page-leaving footer {
+    opacity: 0;
+    transition: opacity 0.18s ease-in;
+    pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Aksesibilitas & Mode Cetak
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce), print {
+    .btn-motion.btn-motion,
+    .btn-motion.btn-motion:hover,
+    .btn-motion.btn-motion:active,
+    .card-motion.card-motion,
+    .card-motion.card-motion:hover,
+    .card-motion.card-motion:active {
+        translate: none !important;
+        scale: none !important;
+        transition: none !important;
+    }
+
+    .motion-ripple {
+        display: none !important;
+    }
+
+    .skeleton-shimmer {
+        animation: none !important;
+    }
+
+    html.js-mask-ready .mask-text,
+    html.js-mask-ready .mask-text > .mask-text-inner {
+        overflow: visible !important;
+        transform: none !important;
+        transition: none !important;
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .parallax-img {
+        transform: none !important;
+        will-change: auto !important;
+    }
+
+    main.page-transition {
+        animation: none !important;
+    }
+
+    html.page-leaving main,
+    html.page-leaving footer {
+        opacity: 1 !important;
+        transition: none !important;
+    }
+}
