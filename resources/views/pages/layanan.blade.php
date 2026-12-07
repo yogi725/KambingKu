@@ -7,13 +7,13 @@
 <!-- ================= BANNER HEADER ================= -->
 <section class="bg-gradient-to-b from-[#f3f8f1] via-white to-[#f9fafb] py-14 lg:py-20 border-b border-emerald-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#206f45] bg-emerald-100/70 px-4 py-1.5 rounded-full border border-emerald-200/60 shadow-2xs">
+        <span class="motion-badge-pop inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#206f45] bg-emerald-100/70 px-4 py-1.5 rounded-full border border-emerald-200/60 shadow-2xs">
             FITUR & MODUL SISTEM
         </span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-[#112d20] mt-4 tracking-tight leading-tight">
+        <h1 data-mask-text data-mask-onload class="text-3xl sm:text-5xl font-extrabold text-[#112d20] mt-4 tracking-tight leading-tight">
             5 Solusi Terpadu Peternakan Kambing Modern
         </h1>
-        <p class="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto mt-4 leading-relaxed">
+        <p class="motion-fade-up text-gray-600 text-base sm:text-lg max-w-2xl mx-auto mt-4 leading-relaxed" style="--fade-delay: 140ms;">
             Setiap fitur dirancang khusus sesuai kebutuhan lapangan peternak Indonesia untuk meningkatkan produktivitas peternakan dan profitabilitas bisnis.
         </p>
     </div>
@@ -295,9 +295,17 @@
         const konsentrat = (ekor * berat * 0.015).toFixed(1);
         const biayaSebulan = Math.round(konsentrat * harga * 30);
 
-        document.getElementById('resHijauan').innerText = hijauan + ' Kg';
-        document.getElementById('resKonsentrat').innerText = konsentrat + ' Kg';
-        document.getElementById('resBiayaBulan').innerText = 'Rp ' + biayaSebulan.toLocaleString('id-ID');
+        const resHijauan = document.getElementById('resHijauan');
+        const resKonsentrat = document.getElementById('resKonsentrat');
+        const resBiaya = document.getElementById('resBiayaBulan');
+        resHijauan.innerText = hijauan + ' Kg';
+        resKonsentrat.innerText = konsentrat + ' Kg';
+        resBiaya.innerText = 'Rp ' + biayaSebulan.toLocaleString('id-ID');
+        [resHijauan, resKonsentrat, resBiaya].forEach(function (el) {
+            el.classList.remove('motion-value-pop');
+            void el.offsetWidth;
+            el.classList.add('motion-value-pop');
+        });
     }
 </script>
 @endpush

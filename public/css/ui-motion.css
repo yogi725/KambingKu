@@ -205,6 +205,110 @@ html.page-leaving footer {
 }
 
 /* --------------------------------------------------------------------------
+   7. NAVBAR & PUBLIC PAGES MOTION CHOREOGRAPHY
+      (Beranda, Tentang Kami, Layanan, Panduan, Kontak)
+   -------------------------------------------------------------------------- */
+header nav .nav-link {
+    position: relative;
+}
+
+header nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    width: 24px;
+    height: 3px;
+    border-radius: 9999px;
+    background-color: #1e6642;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition: transform 0.24s var(--motion-ease), opacity 0.24s ease;
+    opacity: 0;
+}
+
+header nav .nav-link:hover::after,
+header nav .nav-link.active::after {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 1;
+}
+
+.motion-badge-pop {
+    display: inline-flex;
+    animation: motionBadgePop 0.45s var(--motion-ease) both;
+}
+
+@keyframes motionBadgePop {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.motion-fade-up {
+    animation: motionFadeUp 0.52s var(--motion-ease) var(--fade-delay, 0ms) both;
+}
+
+@keyframes motionFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.motion-float-slow {
+    animation: motionFloatSlow 6s ease-in-out infinite;
+}
+
+@keyframes motionFloatSlow {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -8px, 0);
+    }
+}
+
+.motion-faq-open {
+    animation: motionFaqOpen 0.28s var(--motion-ease) both;
+}
+
+@keyframes motionFaqOpen {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -6px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.motion-value-pop {
+    animation: motionValuePop 0.24s var(--motion-ease);
+}
+
+@keyframes motionValuePop {
+    0% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.08);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* --------------------------------------------------------------------------
    Aksesibilitas & Mode Cetak
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce), print {
@@ -213,10 +317,21 @@ html.page-leaving footer {
     .btn-motion.btn-motion:active,
     .card-motion.card-motion,
     .card-motion.card-motion:hover,
-    .card-motion.card-motion:active {
+    .card-motion.card-motion:active,
+    header nav .nav-link::after {
         translate: none !important;
         scale: none !important;
         transition: none !important;
+    }
+
+    .motion-badge-pop,
+    .motion-fade-up,
+    .motion-float-slow,
+    .motion-faq-open,
+    .motion-value-pop {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 
     .motion-ripple {

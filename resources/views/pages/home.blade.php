@@ -19,18 +19,17 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="max-w-3xl mx-auto text-center space-y-6 zoom-reveal">
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight drop-shadow-md">
+            <h1 data-mask-text data-mask-onload class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight drop-shadow-md">
                 Kelola Peternakan Kambing<br>Anda <span class="text-emerald-400">dengan Mudah</span>
             </h1>
 
-            <p class="text-white/95 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-normal drop-shadow-sm">
+            <p class="motion-fade-up text-white/95 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-normal drop-shadow-sm" style="--fade-delay: 140ms;">
                 KambingKu adalah sistem informasi yang membantu Anda mengelola data kambing, pakan, perawatan, hingga penjualan dalam satu platform terintegrasi.
             </p>
 
-            <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
+            <div class="motion-fade-up pt-2 flex flex-wrap items-center justify-center gap-4" style="--fade-delay: 220ms;">
                 <button type="button" onclick="openModal('registerModal')"
-                    class="inline-flex items-center gap-2.5 bg-[#1e6642] hover:bg-[#165034] text-white font-semibold px-7 py-3.5 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-0.5 active:scale-95 text-base cursor-pointer">
-                    <i class="fa-solid fa-leaf text-emerald-300"></i>
+                    class="inline-flex items-center justify-center bg-[#1e6642] hover:bg-[#165034] text-white font-semibold px-7 py-3.5 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-0.5 active:scale-95 text-base cursor-pointer">
                     <span>Mulai Sekarang</span>
                 </button>
 
@@ -42,7 +41,7 @@
             </div>
 
             <!-- Trust Indicators -->
-            <div class="pt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs font-medium max-w-2xl mx-auto">
+            <div class="motion-fade-up pt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs font-medium max-w-2xl mx-auto" style="--fade-delay: 300ms;">
                 <div class="flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-3.5 py-1.5 rounded-full shadow-sm text-gray-800">
                     <i class="fa-solid fa-circle-check text-emerald-600"></i>
                     <span>Gratis Uji Coba</span>
@@ -64,13 +63,13 @@
 <section id="layanan" class="py-16 lg:py-24 bg-white relative overflow-hidden">
 
     <!-- Decorative side foliage -->
-    <div class="absolute left-0 top-1/3 -translate-y-1/2 opacity-15 pointer-events-none hidden md:block">
+    <div class="absolute left-0 top-1/3 -translate-y-1/2 opacity-15 pointer-events-none hidden md:block motion-float-slow">
         <svg width="60" height="120" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0 60C30 40 45 10 60 0C40 30 30 60 0 60Z" fill="#206f45" />
             <path d="M0 120C30 100 45 70 60 60C40 90 30 120 0 120Z" fill="#206f45" />
         </svg>
     </div>
-    <div class="absolute right-0 top-2/3 -translate-y-1/2 opacity-15 pointer-events-none hidden md:block rotate-180">
+    <div class="absolute right-0 top-2/3 -translate-y-1/2 opacity-15 pointer-events-none hidden md:block rotate-180 motion-float-slow" style="animation-delay: -3s;">
         <svg width="60" height="120" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0 60C30 40 45 10 60 0C40 30 30 60 0 60Z" fill="#206f45" />
             <path d="M0 120C30 100 45 70 60 60C40 90 30 120 0 120Z" fill="#206f45" />
@@ -269,8 +268,15 @@
         const hijauan = (jumlah * berat * 0.10).toFixed(1);
         const konsentrat = (jumlah * berat * 0.015).toFixed(2);
 
-        document.getElementById('quickHijauan').innerText = hijauan + ' Kg';
-        document.getElementById('quickKonsentrat').innerText = konsentrat + ' Kg';
+        const hijauanEl = document.getElementById('quickHijauan');
+        const konsentratEl = document.getElementById('quickKonsentrat');
+        hijauanEl.innerText = hijauan + ' Kg';
+        konsentratEl.innerText = konsentrat + ' Kg';
+        [hijauanEl, konsentratEl].forEach(function (el) {
+            el.classList.remove('motion-value-pop');
+            void el.offsetWidth;
+            el.classList.add('motion-value-pop');
+        });
     }
 </script>
 @endpush

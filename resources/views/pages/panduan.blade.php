@@ -7,13 +7,13 @@
 <!-- Header Banner -->
 <section class="bg-gradient-to-b from-[#f3f8f1] to-white py-14 lg:py-20 border-b border-emerald-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#206f45] bg-emerald-100/60 px-3.5 py-1 rounded-full">
+        <span class="motion-badge-pop text-xs font-bold uppercase tracking-wider text-[#206f45] bg-emerald-100/60 px-3.5 py-1 rounded-full">
             PANDUAN & CARA KERJA
         </span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-[#112d20] mt-4 tracking-tight">
+        <h1 data-mask-text data-mask-onload class="text-3xl sm:text-5xl font-extrabold text-[#112d20] mt-4 tracking-tight">
             Langkah Mudah Menggunakan KambingKu
         </h1>
-        <p class="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto mt-4 leading-relaxed">
+        <p class="motion-fade-up text-gray-600 text-base sm:text-lg max-w-2xl mx-auto mt-4 leading-relaxed" style="--fade-delay: 140ms;">
             Mulai dari pendaftaran kandang hingga pencatatan digital harian. Pelajari panduan operasional peternakan kambing presisi di sini.
         </p>
     </div>
@@ -245,30 +245,30 @@
 
         <div class="space-y-4">
             
-            <div class="border border-gray-200 rounded-2xl p-5 hover:border-emerald-300 transition-colors shadow-sm">
-                <button onclick="toggleFaq('faq1')" class="w-full flex justify-between items-center text-left">
+            <div class="zoom-reveal border border-gray-200 rounded-2xl p-5 hover:border-emerald-300 transition-colors shadow-sm">
+                <button onclick="toggleFaq('faq1')" class="w-full flex justify-between items-center text-left cursor-pointer">
                     <span class="font-bold text-gray-900 text-sm sm:text-base">Apakah KambingKu dapat diakses lewat handphone / smartphone?</span>
-                    <i id="faqIcon-faq1" class="fa-solid fa-chevron-down text-emerald-700 text-sm transition-transform"></i>
+                    <i id="faqIcon-faq1" class="fa-solid fa-chevron-down text-emerald-700 text-sm transition-transform duration-300"></i>
                 </button>
                 <div id="faq1" class="hidden mt-3 pt-3 border-t border-gray-100 text-xs sm:text-sm text-gray-600 leading-relaxed">
                     Ya, sistem KambingKu didesain responsif penuh dan ramah smartphone, sehingga peternak maupun staf kandang dapat menginput data timbangan atau pakan langsung dari ponsel di depan kandang tanpa perlu laptop.
                 </div>
             </div>
 
-            <div class="border border-gray-200 rounded-2xl p-5 hover:border-emerald-300 transition-colors shadow-sm">
-                <button onclick="toggleFaq('faq2')" class="w-full flex justify-between items-center text-left">
+            <div class="zoom-reveal zoom-delay-1 border border-gray-200 rounded-2xl p-5 hover:border-emerald-300 transition-colors shadow-sm">
+                <button onclick="toggleFaq('faq2')" class="w-full flex justify-between items-center text-left cursor-pointer">
                     <span class="font-bold text-gray-900 text-sm sm:text-base">Berapa ekor kambing yang dapat didaftarkan di KambingKu?</span>
-                    <i id="faqIcon-faq2" class="fa-solid fa-chevron-down text-emerald-700 text-sm transition-transform"></i>
+                    <i id="faqIcon-faq2" class="fa-solid fa-chevron-down text-emerald-700 text-sm transition-transform duration-300"></i>
                 </button>
                 <div id="faq2" class="hidden mt-3 pt-3 border-t border-gray-100 text-xs sm:text-sm text-gray-600 leading-relaxed">
                     Paket uji coba gratis mendukung hingga 10 ekor kambing. Untuk peternakan skala menengah hingga ribuan ekor, tersedia paket kemitraan dengan integrasi pembaca QR Code.
                 </div>
             </div>
 
-            <div class="border border-gray-200 rounded-2xl p-5 hover:border-emerald-300 transition-colors shadow-sm">
-                <button onclick="toggleFaq('faq4')" class="w-full flex justify-between items-center text-left">
+            <div class="zoom-reveal zoom-delay-2 border border-gray-200 rounded-2xl p-5 hover:border-emerald-300 transition-colors shadow-sm">
+                <button onclick="toggleFaq('faq4')" class="w-full flex justify-between items-center text-left cursor-pointer">
                     <span class="font-bold text-gray-900 text-sm sm:text-base">Apakah data ternak saya dijamin aman dan privat?</span>
-                    <i id="faqIcon-faq4" class="fa-solid fa-chevron-down text-emerald-700 text-sm transition-transform"></i>
+                    <i id="faqIcon-faq4" class="fa-solid fa-chevron-down text-emerald-700 text-sm transition-transform duration-300"></i>
                 </button>
                 <div id="faq4" class="hidden mt-3 pt-3 border-t border-gray-100 text-xs sm:text-sm text-gray-600 leading-relaxed">
                     Sangat aman. Seluruh data identitas kandang, stok ternak, dan laporan keuangan dienkripsi dan hanya dapat diakses oleh akun pemilik peternakan. Kami tidak pernah membagikan data Anda kepada pihak luar tanpa izin.
@@ -288,9 +288,13 @@
         const icon = document.getElementById('faqIcon-' + id);
         if (el.classList.contains('hidden')) {
             el.classList.remove('hidden');
+            el.classList.remove('motion-faq-open');
+            void el.offsetWidth;
+            el.classList.add('motion-faq-open');
             icon.classList.add('rotate-180');
         } else {
             el.classList.add('hidden');
+            el.classList.remove('motion-faq-open');
             icon.classList.remove('rotate-180');
         }
     }

@@ -157,5 +157,14 @@ class PageTest extends TestCase
         $panel->assertStatus(200);
         $panel->assertSee('css/ui-motion.css', false);
         $panel->assertSee('js/ui-motion.js', false);
+
+        // Pastikan 5 halaman menu publik memiliki animasi terpasang
+        foreach (['/tentang-kami', '/layanan', '/panduan', '/kontak'] as $path) {
+            $res = $this->get($path);
+            $res->assertStatus(200);
+            $res->assertSee('motion-badge-pop', false);
+            $res->assertSee('motion-fade-up', false);
+            $res->assertSee('data-mask-text', false);
+        }
     }
 }
