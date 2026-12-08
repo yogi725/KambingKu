@@ -2,10 +2,12 @@
 
 namespace App\Providers;
 
+use App\Mail\Transport\BrevoTransport;
 use App\Models\NotificationRead;
 use App\Models\PesanKontak;
 use App\Services\NotificationService;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,6 +26,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Mail::extend('brevo', function (array $config = []): BrevoTransport {
+            return new BrevoTransport(
+                apiKey: (string) ($config['key'] ?? config('mail.mailers.brevo.key', '')),
+                endpoint: (string) ($config['endpoint'] ?? 'https://api.brevo.com/v3/smtp/email'),
+            );
+        });
+
         View::composer(['layouts.panel', 'peternak.*'], function ($view) {
             if (Auth::check()) {
                 $user = Auth::user();
