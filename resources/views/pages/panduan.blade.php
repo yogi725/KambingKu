@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Panduan & Cara Kerja - KambingKu')
+@section('meta_description', 'Pelajari langkah mudah memulai pengelolaan peternakan kambing digital bersama KambingKu serta jawaban atas pertanyaan umum.')
 
 @section('content')
 

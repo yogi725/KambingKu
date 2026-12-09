@@ -3,8 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'KambingKu - Kelola Peternakan Kambing Anda dengan Mudah')</title>
-    <meta name="description" content="KambingKu adalah sistem informasi yang membantu Anda mengelola data kambing, pakan, perawatan, hingga penjualan dalam satu platform terintegrasi.">
+    @php
+        $metaTitle = trim($__env->yieldContent('title', 'KambingKu - Kelola Peternakan Kambing Anda dengan Mudah'));
+        $metaDescription = trim($__env->yieldContent('meta_description', 'KambingKu adalah sistem informasi yang membantu Anda mengelola data kambing, pakan, perawatan, hingga penjualan dalam satu platform terintegrasi.'));
+        $defaultOgImage = rtrim((string) config('app.url'), '/') . '/images/hero-bg.jpg';
+        $metaImage = trim($__env->yieldContent('og_image', $defaultOgImage));
+        $metaUrl = url()->current();
+    @endphp
+    <title>{{ $metaTitle }}</title>
+    <meta name="description" content="{{ $metaDescription }}">
+    <link rel="canonical" href="{{ $metaUrl }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}">
+
+    <!-- Open Graph (WhatsApp, Facebook, Telegram, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KambingKu">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:url" content="{{ $metaUrl }}">
+    <meta property="og:title" content="{{ $metaTitle }}">
+    <meta property="og:description" content="{{ $metaDescription }}">
+    <meta property="og:image" content="{{ $metaImage }}">
+    <meta property="og:image:secure_url" content="{{ $metaImage }}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="576">
+    <meta property="og:image:alt" content="KambingKu - Sistem Informasi Manajemen Peternakan Kambing">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $metaTitle }}">
+    <meta name="twitter:description" content="{{ $metaDescription }}">
+    <meta name="twitter:image" content="{{ $metaImage }}">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

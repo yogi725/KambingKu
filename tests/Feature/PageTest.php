@@ -167,4 +167,24 @@ class PageTest extends TestCase
             $res->assertSee('data-mask-text', false);
         }
     }
+
+    /**
+     * Test Open Graph & Twitter Card meta tags untuk preview link share.
+     */
+    public function test_open_graph_and_twitter_meta_tags_are_rendered(): void
+    {
+        config()->set('app.url', 'https://kambingku.securehub25.my.id');
+
+        $home = $this->get('/');
+        $home->assertStatus(200);
+        $home->assertSee('<meta property="og:title" content="KambingKu - Kelola Peternakan Kambing Anda dengan Mudah">', false);
+        $home->assertSee('<meta property="og:description" content="KambingKu adalah sistem informasi yang membantu Anda mengelola data kambing, pakan, perawatan, hingga penjualan dalam satu platform terintegrasi.">', false);
+        $home->assertSee('<meta property="og:image" content="https://kambingku.securehub25.my.id/images/hero-bg.jpg">', false);
+        $home->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
+
+        $layanan = $this->get('/layanan');
+        $layanan->assertStatus(200);
+        $layanan->assertSee('<meta property="og:title" content="Layanan Lengkap - KambingKu">', false);
+        $layanan->assertSee('Fitur lengkap KambingKu: manajemen data ternak', false);
+    }
 }

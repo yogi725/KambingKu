@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Layanan Lengkap - KambingKu')
+@section('meta_description', 'Fitur lengkap KambingKu: manajemen data ternak, kalkulator pakan, pemantauan kesehatan & vaksinasi, hingga laporan penjualan kambing.')
 
 @section('content')
 

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Tentang Kami - KambingKu Digital Farm')
+@section('meta_description', 'Kenali visi, misi, dan teknologi KambingKu dalam membantu peternak kambing Indonesia mengelola kandang secara modern dan terintegrasi.')
 
 @section('content')
 

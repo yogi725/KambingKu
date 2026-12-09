@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kontak Kami - KambingKu')
+@section('meta_description', 'Hubungi tim KambingKu melalui formulir pesan atau WhatsApp untuk konsultasi, demo aplikasi, dan dukungan peternakan Anda.')
 
 @section('content')
 
