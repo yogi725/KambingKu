@@ -43,6 +43,7 @@
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
     <link rel="stylesheet" href="{{ asset('css/scroll-effects.css') }}">
     <link rel="stylesheet" href="{{ asset('css/ui-motion.css') }}">
 
@@ -2251,8 +2252,27 @@
     </script>
 
     <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
     <script src="{{ asset('js/scroll-effects.js') }}" defer></script>
     <script src="{{ asset('js/ui-motion.js') }}" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 750,
+                    easing: 'ease-out-cubic',
+                    once: true,
+                    offset: 60,
+                    disable: function() {
+                        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    }
+                });
+                window.addEventListener('load', function() {
+                    AOS.refresh();
+                });
+            }
+        });
+    </script>
     @stack('scripts')
 </body>
 </html>

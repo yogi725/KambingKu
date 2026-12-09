@@ -190,4 +190,19 @@ class PageTest extends TestCase
         $layanan->assertSee('<meta property="og:title" content="Layanan Lengkap - KambingKu">', false);
         $layanan->assertSee('Fitur lengkap KambingKu: manajemen data ternak', false);
     }
+
+    /**
+     * Test library AOS (Animate On Scroll) terpasang dan aktif di 5 halaman publik.
+     */
+    public function test_aos_scroll_animation_is_installed_on_all_public_pages(): void
+    {
+        foreach (['/', '/tentang-kami', '/layanan', '/panduan', '/kontak'] as $path) {
+            $res = $this->get($path);
+            $res->assertStatus(200);
+            $res->assertSee('aos@2.3.1/dist/aos.css', false);
+            $res->assertSee('aos@2.3.1/dist/aos.js', false);
+            $res->assertSee('AOS.init', false);
+            $res->assertSee('data-aos=', false);
+        }
+    }
 }

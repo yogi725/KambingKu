@@ -81,7 +81,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         <!-- Section Title (Exact text and styling from screenshot) -->
-        <div class="text-center max-w-3xl mx-auto mb-14">
+        <div data-aos="fade-up" class="text-center max-w-3xl mx-auto mb-14">
             <span class="text-xs font-bold uppercase tracking-wider text-[#206f45] bg-emerald-50 px-3 py-1 rounded-full">
                 LAYANAN KAMI
             </span>
@@ -96,7 +96,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
 
             <!-- Card 1: Pengelolaan Data Kambing -->
-            <div class="bg-white rounded-2xl border border-gray-150 p-6 flex flex-col items-center text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group transform hover:-translate-y-1">
+            <div data-aos="zoom-in" data-aos-delay="0" class="bg-white rounded-2xl border border-gray-150 p-6 flex flex-col items-center text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group transform hover:-translate-y-1">
                 <div class="w-14 h-14 rounded-full bg-[#237049] text-white flex items-center justify-center mb-5 text-xl shadow-md group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-list-check"></i>
                 </div>
@@ -113,7 +113,7 @@
             </div>
 
             <!-- Card 2: Monitoring Kesehatan -->
-            <div class="bg-white rounded-2xl border border-gray-150 p-6 flex flex-col items-center text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group transform hover:-translate-y-1">
+            <div data-aos="zoom-in" data-aos-delay="100" class="bg-white rounded-2xl border border-gray-150 p-6 flex flex-col items-center text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group transform hover:-translate-y-1">
                 <div class="w-14 h-14 rounded-full bg-[#237049] text-white flex items-center justify-center mb-5 text-xl shadow-md group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-heart-pulse"></i>
                 </div>
@@ -130,7 +130,7 @@
             </div>
 
             <!-- Card 3: Manajemen Pakan -->
-            <div class="bg-white rounded-2xl border border-gray-150 p-6 flex flex-col items-center text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group transform hover:-translate-y-1">
+            <div data-aos="zoom-in" data-aos-delay="200" class="bg-white rounded-2xl border border-gray-150 p-6 flex flex-col items-center text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group transform hover:-translate-y-1">
                 <div class="w-14 h-14 rounded-full bg-[#237049] text-white flex items-center justify-center mb-5 text-xl shadow-md group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-bowl-food"></i>
                 </div>
@@ -147,7 +147,7 @@
             </div>
 
             <!-- Card 4: Riwayat Perawatan -->
-            <div class="bg-white rounded-2xl border border-gray-150 p-6 flex flex-col items-center text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group transform hover:-translate-y-1">
+            <div data-aos="zoom-in" data-aos-delay="300" class="bg-white rounded-2xl border border-gray-150 p-6 flex flex-col items-center text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group transform hover:-translate-y-1">
                 <div class="w-14 h-14 rounded-full bg-[#237049] text-white flex items-center justify-center mb-5 text-xl shadow-md group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-kit-medical"></i>
                 </div>
@@ -164,7 +164,7 @@
             </div>
 
             <!-- Card 5: Penjualan Kambing -->
-            <div class="bg-white rounded-2xl border border-gray-150 p-6 flex flex-col items-center text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group transform hover:-translate-y-1">
+            <div data-aos="zoom-in" data-aos-delay="400" class="bg-white rounded-2xl border border-gray-150 p-6 flex flex-col items-center text-center shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group transform hover:-translate-y-1">
                 <div class="w-14 h-14 rounded-full bg-[#237049] text-white flex items-center justify-center mb-5 text-xl shadow-md group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-cart-shopping"></i>
                 </div>
@@ -186,12 +186,12 @@
 </section>
 
 <!-- ================= SECTION: INTERACTIVE DEMO KALKULATOR PAKAN ================= -->
-<section class="py-16 bg-white">
+<section class="py-16 bg-white overflow-x-hidden">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-gradient-to-r from-[#0d3527] to-[#1a533b] rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+        <div data-aos="fade-up" class="bg-gradient-to-r from-[#0d3527] to-[#1a533b] rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
 
             <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                <div class="md:col-span-7 space-y-3">
+                <div data-aos="fade-right" data-aos-delay="100" class="md:col-span-7 space-y-3">
                     <span class="bg-emerald-500/20 text-emerald-300 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-400/30">
                         Kalkulator Cepat
                     </span>
@@ -214,7 +214,7 @@
                     </div>
                 </div>
 
-                <div class="md:col-span-5 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/15 text-center space-y-4">
+                <div data-aos="fade-left" data-aos-delay="200" class="md:col-span-5 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/15 text-center space-y-4">
                     <p class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Estimasi Kebutuhan / Hari</p>
                     <div class="space-y-3">
                         <div class="bg-black/20 rounded-xl p-3">
@@ -238,7 +238,7 @@
 
 <!-- ================= SECTION: CALL TO ACTION ================= -->
 <section class="py-16 bg-[#f7faf5] border-t border-emerald-100">
-    <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+    <div data-aos="zoom-in" class="max-w-4xl mx-auto px-4 text-center space-y-6">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-[#113523] tracking-tight">
             Siap Mengembangkan Usaha Peternakan Kambing Anda?
         </h2>

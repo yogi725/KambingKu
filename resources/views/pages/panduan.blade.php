@@ -23,7 +23,7 @@
 <!-- 5 Steps Section: Alur Kerja Sistem Peternakan Digital -->
 <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
+        <div data-aos="fade-up" class="text-center max-w-3xl mx-auto mb-14">
             <h2 class="text-3xl sm:text-4xl font-extrabold text-[#112d20] tracking-tight">
                 Alur Kerja Sistem Peternakan Digital
             </h2>
@@ -36,7 +36,7 @@
         <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
             
             <!-- Step 1 -->
-            <div class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between text-center group">
+            <div data-aos="fade-up" data-aos-delay="0" class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between text-center group">
                 <div>
                     <div class="w-12 h-12 mx-auto rounded-full bg-[#1e6642] text-white flex items-center justify-center font-bold text-lg mb-4 shadow-sm group-hover:scale-105 transition-transform">
                         1
@@ -58,7 +58,7 @@
             </div>
 
             <!-- Step 2 -->
-            <div class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between text-center group">
+            <div data-aos="fade-up" data-aos-delay="80" class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between text-center group">
                 <div>
                     <div class="w-12 h-12 mx-auto rounded-full bg-[#1e6642] text-white flex items-center justify-center font-bold text-lg mb-4 shadow-sm group-hover:scale-105 transition-transform">
                         2
@@ -80,7 +80,7 @@
             </div>
 
             <!-- Step 3 -->
-            <div class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between text-center group">
+            <div data-aos="fade-up" data-aos-delay="160" class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between text-center group">
                 <div>
                     <div class="w-12 h-12 mx-auto rounded-full bg-[#1e6642] text-white flex items-center justify-center font-bold text-lg mb-4 shadow-sm group-hover:scale-105 transition-transform">
                         3
@@ -102,7 +102,7 @@
             </div>
 
             <!-- Step 4 -->
-            <div class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between text-center group">
+            <div data-aos="fade-up" data-aos-delay="240" class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between text-center group">
                 <div>
                     <div class="w-12 h-12 mx-auto rounded-full bg-[#1e6642] text-white flex items-center justify-center font-bold text-lg mb-4 shadow-sm group-hover:scale-105 transition-transform">
                         4
@@ -124,7 +124,7 @@
             </div>
 
             <!-- Step 5 -->
-            <div class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between text-center group">
+            <div data-aos="fade-up" data-aos-delay="320" class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between text-center group">
                 <div>
                     <div class="w-12 h-12 mx-auto rounded-full bg-[#1e6642] text-white flex items-center justify-center font-bold text-lg mb-4 shadow-sm group-hover:scale-105 transition-transform">
                         5
@@ -152,7 +152,7 @@
 <!-- Modul Edukasi Peternakan Modern -->
 <section class="py-16 bg-[#f7faf5] border-t border-b border-emerald-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
+        <div data-aos="fade-up" class="text-center max-w-3xl mx-auto mb-14">
             <span class="text-xs font-bold uppercase tracking-wider text-[#206f45] bg-emerald-50 px-3 py-1 rounded-full">
                 MODUL PRAKTIS
             </span>
@@ -168,7 +168,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             
             <!-- Card 1 -->
-            <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+            <div data-aos="zoom-in" data-aos-delay="0" class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-emerald-100 text-[#1e6642] flex items-center justify-center text-xl mb-5 group-hover:bg-[#1e6642] group-hover:text-white transition-colors">
                         <i class="fa-solid fa-house-chimney"></i>
@@ -187,7 +187,7 @@
             </div>
 
             <!-- Card 2 -->
-            <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+            <div data-aos="zoom-in" data-aos-delay="120" class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-emerald-100 text-[#1e6642] flex items-center justify-center text-xl mb-5 group-hover:bg-[#1e6642] group-hover:text-white transition-colors">
                         <i class="fa-solid fa-leaf"></i>
@@ -206,7 +206,7 @@
             </div>
 
             <!-- Card 3 -->
-            <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+            <div data-aos="zoom-in" data-aos-delay="240" class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-emerald-100 text-[#1e6642] flex items-center justify-center text-xl mb-5 group-hover:bg-[#1e6642] group-hover:text-white transition-colors">
                         <i class="fa-solid fa-kit-medical"></i>
@@ -231,7 +231,7 @@
 <!-- FAQ Accordion -->
 <section id="faq" class="py-16 bg-white scroll-mt-24">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
+        <div data-aos="fade-up" class="text-center mb-12">
             <span class="text-xs font-bold uppercase tracking-wider text-[#206f45] bg-emerald-50 px-3 py-1 rounded-full">
                 FAQ
             </span>

@@ -25,9 +25,11 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Interactive Contact Form -->
-        @include('partials.kirim-pesan-card', [
-            'formAction' => route('kontak.kirim'),
-        ])
+        <div data-aos="fade-up">
+            @include('partials.kirim-pesan-card', [
+                'formAction' => route('kontak.kirim'),
+            ])
+        </div>
 
         <!-- Direct WhatsApp Quick Banner -->
         <div class="zoom-reveal zoom-delay-1 card-motion mt-8 p-6 rounded-2xl bg-gradient-to-r from-[#0d3527] to-[#1e6642] text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">

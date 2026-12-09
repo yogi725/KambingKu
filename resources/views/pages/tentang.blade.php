@@ -59,12 +59,12 @@
 </section>
 
 <!-- Visi & Misi Section -->
-<section class="py-16 bg-[#f7faf5] border-t border-b border-emerald-100">
+<section class="py-16 bg-[#f7faf5] border-t border-b border-emerald-100 overflow-x-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
             <!-- Visi -->
-            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+            <div data-aos="fade-right" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-emerald-100 text-[#1e6642] flex items-center justify-center text-xl mb-5 group-hover:bg-[#1e6642] group-hover:text-white transition-colors">
                         <i class="fa-solid fa-eye"></i>
@@ -81,7 +81,7 @@
             </div>
 
             <!-- Misi -->
-            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+            <div data-aos="fade-left" data-aos-delay="100" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
                 <div>
                     <div class="w-12 h-12 rounded-xl bg-emerald-100 text-[#1e6642] flex items-center justify-center text-xl mb-5 group-hover:bg-[#1e6642] group-hover:text-white transition-colors">
                         <i class="fa-solid fa-bullseye"></i>
@@ -115,7 +115,7 @@
 <!-- Nilai-Nilai Utama -->
 <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12">
+        <div data-aos="fade-up" class="text-center max-w-3xl mx-auto mb-12">
             <span class="text-xs font-bold uppercase tracking-wider text-[#206f45] bg-emerald-50 px-3 py-1 rounded-full">
                 NILAI UTAMA
             </span>
@@ -125,7 +125,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center group flex flex-col justify-start">
+            <div data-aos="fade-up" data-aos-delay="0" class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center group flex flex-col justify-start">
                 <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-100 text-[#1e6642] flex items-center justify-center text-xl mb-4 group-hover:bg-[#1e6642] group-hover:text-white transition-colors">
                     <i class="fa-solid fa-seedling"></i>
                 </div>
@@ -135,7 +135,7 @@
                 </p>
             </div>
 
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center group flex flex-col justify-start">
+            <div data-aos="fade-up" data-aos-delay="100" class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center group flex flex-col justify-start">
                 <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-100 text-[#1e6642] flex items-center justify-center text-xl mb-4 group-hover:bg-[#1e6642] group-hover:text-white transition-colors">
                     <i class="fa-solid fa-shield-heart"></i>
                 </div>
@@ -145,7 +145,7 @@
                 </p>
             </div>
 
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center group flex flex-col justify-start">
+            <div data-aos="fade-up" data-aos-delay="200" class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center group flex flex-col justify-start">
                 <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-100 text-[#1e6642] flex items-center justify-center text-xl mb-4 group-hover:bg-[#1e6642] group-hover:text-white transition-colors">
                     <i class="fa-solid fa-scale-balanced"></i>
                 </div>
@@ -155,7 +155,7 @@
                 </p>
             </div>
 
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center group flex flex-col justify-start">
+            <div data-aos="fade-up" data-aos-delay="300" class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center group flex flex-col justify-start">
                 <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-100 text-[#1e6642] flex items-center justify-center text-xl mb-4 group-hover:bg-[#1e6642] group-hover:text-white transition-colors">
                     <i class="fa-solid fa-mobile-screen-button"></i>
                 </div>

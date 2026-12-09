@@ -21,13 +21,13 @@
 </section>
 
 <!-- ================= 5 SOLUSI KARTU LAYANAN (GRID) ================= -->
-<section class="py-12 sm:py-16 bg-[#f9fafb]">
+<section class="py-12 sm:py-16 bg-[#f9fafb] overflow-x-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
 
             <!-- Card 1: 1. Pengelolaan Data Kambing -->
-            <div id="data-kambing" class="bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 scroll-mt-28 p-6 sm:p-8 flex flex-col justify-between group">
+            <div id="data-kambing" data-aos="fade-right" class="bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 scroll-mt-28 p-6 sm:p-8 flex flex-col justify-between group">
                 <div>
                     {{-- Icon --}}
                     <div class="w-12 h-12 rounded-xl bg-[#1e6642] text-white flex items-center justify-center text-lg shadow-sm mb-5 group-hover:scale-105 transition-transform">
@@ -67,7 +67,7 @@
             </div>
 
             <!-- Card 2: 2. Monitoring Kesehatan Berkala -->
-            <div id="monitoring-kesehatan" class="bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 scroll-mt-28 p-6 sm:p-8 flex flex-col justify-between group">
+            <div id="monitoring-kesehatan" data-aos="fade-left" data-aos-delay="100" class="bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 scroll-mt-28 p-6 sm:p-8 flex flex-col justify-between group">
                 <div>
                     {{-- Icon --}}
                     <div class="w-12 h-12 rounded-xl bg-[#1e6642] text-white flex items-center justify-center text-lg shadow-sm mb-5 group-hover:scale-105 transition-transform">
@@ -107,7 +107,7 @@
             </div>
 
             <!-- Card 3: 3. Manajemen Pakan & Nutrisi -->
-            <div id="manajemen-pakan" class="bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 scroll-mt-28 p-6 sm:p-8 flex flex-col justify-between group">
+            <div id="manajemen-pakan" data-aos="fade-right" class="bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 scroll-mt-28 p-6 sm:p-8 flex flex-col justify-between group">
                 <div>
                     {{-- Icon --}}
                     <div class="w-12 h-12 rounded-xl bg-[#1e6642] text-white flex items-center justify-center text-lg shadow-sm mb-5 group-hover:scale-105 transition-transform">
@@ -147,7 +147,7 @@
             </div>
 
             <!-- Card 4: 4. Riwayat Perawatan & Rekam Medis -->
-            <div id="riwayat-perawatan" class="bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 scroll-mt-28 p-6 sm:p-8 flex flex-col justify-between group">
+            <div id="riwayat-perawatan" data-aos="fade-left" data-aos-delay="100" class="bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 scroll-mt-28 p-6 sm:p-8 flex flex-col justify-between group">
                 <div>
                     {{-- Icon --}}
                     <div class="w-12 h-12 rounded-xl bg-[#1e6642] text-white flex items-center justify-center text-lg shadow-sm mb-5 group-hover:scale-105 transition-transform">
@@ -187,7 +187,7 @@
             </div>
 
             <!-- Card 5: 5. Penjualan Kambing & Laporan Transaksi (Full Width Span) -->
-            <div id="penjualan-kambing" class="lg:col-span-2 bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 scroll-mt-28 p-6 sm:p-8 flex flex-col justify-between group">
+            <div id="penjualan-kambing" data-aos="fade-up" class="lg:col-span-2 bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 scroll-mt-28 p-6 sm:p-8 flex flex-col justify-between group">
                 <div>
                     {{-- Icon --}}
                     <div class="w-12 h-12 rounded-xl bg-[#1e6642] text-white flex items-center justify-center text-lg shadow-sm mb-5 group-hover:scale-105 transition-transform">
@@ -234,7 +234,7 @@
 <!-- ================= KALKULATOR PAKAN INTERAKTIF ================= -->
 <section id="kalkulator" class="py-16 bg-[#f7faf5] border-t border-emerald-100 scroll-mt-24">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
+        <div data-aos="fade-up" class="text-center mb-10">
             <span class="text-xs font-bold uppercase tracking-wider text-[#206f45] bg-emerald-100 px-3 py-1 rounded-full">
                 SIMULASI DIGITAL
             </span>
@@ -242,7 +242,7 @@
             <p class="text-gray-600 text-sm mt-2">Gunakan alat hitung interaktif di bawah ini untuk merencanakan anggaran peternakan Anda.</p>
         </div>
 
-        <div class="bg-white rounded-3xl shadow-lg border border-emerald-100 p-6 sm:p-10">
+        <div data-aos="zoom-in" data-aos-delay="100" class="bg-white rounded-3xl shadow-lg border border-emerald-100 p-6 sm:p-10">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
                 <div>
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Jumlah Kambing (Ekor)</label>
