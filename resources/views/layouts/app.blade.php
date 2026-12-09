@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @php
         $metaTitle = trim($__env->yieldContent('title', 'KambingKu - Kelola Peternakan Kambing Anda dengan Mudah'));
-        $metaDescription = trim($__env->yieldContent('meta_description', 'KambingKu adalah sistem informasi yang membantu Anda mengelola data kambing, pakan, perawatan, hingga penjualan dalam satu platform terintegrasi.'));
-        $defaultOgImage = rtrim((string) config('app.url'), '/') . '/images/hero-bg.jpg';
+        $ogTitle = trim($__env->yieldContent('og_title', $metaTitle));
+        $metaDescription = trim($__env->yieldContent('meta_description', 'Sistem informasi manajemen peternakan kambing: data ternak, pakan, kesehatan, hingga penjualan dalam satu platform.'));
+        $defaultOgImage = rtrim((string) config('app.url'), '/') . '/images/og-kambingku.png';
         $metaImage = trim($__env->yieldContent('og_image', $defaultOgImage));
         $metaUrl = url()->current();
     @endphp
@@ -20,18 +21,18 @@
     <meta property="og:site_name" content="KambingKu">
     <meta property="og:locale" content="id_ID">
     <meta property="og:url" content="{{ $metaUrl }}">
-    <meta property="og:title" content="{{ $metaTitle }}">
+    <meta property="og:title" content="{{ $ogTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
     <meta property="og:image" content="{{ $metaImage }}">
     <meta property="og:image:secure_url" content="{{ $metaImage }}">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1024">
-    <meta property="og:image:height" content="576">
-    <meta property="og:image:alt" content="KambingKu - Sistem Informasi Manajemen Peternakan Kambing">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KambingKu - Kelola peternakan kambing dengan mudah">
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $metaTitle }}">
+    <meta name="twitter:title" content="{{ $ogTitle }}">
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $metaImage }}">
 

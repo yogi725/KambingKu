@@ -177,10 +177,13 @@ class PageTest extends TestCase
 
         $home = $this->get('/');
         $home->assertStatus(200);
-        $home->assertSee('<meta property="og:title" content="KambingKu - Kelola Peternakan Kambing Anda dengan Mudah">', false);
-        $home->assertSee('<meta property="og:description" content="KambingKu adalah sistem informasi yang membantu Anda mengelola data kambing, pakan, perawatan, hingga penjualan dalam satu platform terintegrasi.">', false);
-        $home->assertSee('<meta property="og:image" content="https://kambingku.securehub25.my.id/images/hero-bg.jpg">', false);
+        $home->assertSee('<meta property="og:title" content="KambingKu">', false);
+        $home->assertSee('<meta property="og:description" content="Sistem informasi manajemen peternakan kambing: data ternak, pakan, kesehatan, hingga penjualan dalam satu platform.">', false);
+        $home->assertSee('<meta property="og:image" content="https://kambingku.securehub25.my.id/images/og-kambingku.png">', false);
+        $home->assertSee('<meta property="og:image:width" content="1200">', false);
+        $home->assertSee('<meta property="og:image:height" content="630">', false);
         $home->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
+        $this->assertFileExists(public_path('images/og-kambingku.png'));
 
         $layanan = $this->get('/layanan');
         $layanan->assertStatus(200);

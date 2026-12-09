@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'KambingKu - Kelola Peternakan Kambing Anda dengan Mudah')
+@section('og_title', 'KambingKu')
+@section('meta_description', 'Sistem informasi manajemen peternakan kambing: data ternak, pakan, kesehatan, hingga penjualan dalam satu platform.')
 
 @section('content')
 
